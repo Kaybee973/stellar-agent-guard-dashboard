@@ -381,7 +381,9 @@ export function DashboardGrid({ panels }: { panels: GridPanel[] }) {
               </div>
             </div>
             {placement.collapsed ? null : (
-              <div className="dashboard-panel-body" id={`panel-body-${placement.id}`}>{panel.content}</div>
+              <div className="dashboard-panel-body" id={`panel-body-${placement.id}`}>
+                {panel.content}
+              </div>
             )}
           </section>
         );
