@@ -552,5 +552,7 @@ test("freeze confirmation explains wallet signing, inclusion and verification wi
     assert.equal(rendered.container.querySelector('[role="dialog"]'), null);
     assert.equal(calls.getAccount, 0);
     assert.equal(calls.sendTransaction, 0);
-  } finally { await rendered.unmount(); }
+  } finally {
+    await rendered.unmount();
+  }
 });
