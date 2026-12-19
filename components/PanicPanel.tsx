@@ -724,14 +724,12 @@ export function PanicPanel({ ops }: { ops?: Partial<PanicPanelOps> }) {
             ref={dialogRef}
             tabIndex={-1}
           >
-            <strong id="freeze-confirm-title">
-              Review and sign the freeze
-            </strong>
+            <strong id="freeze-confirm-title">Review and sign the freeze</strong>
             <p className="tiny" id="freeze-confirm-description">
               Your wallet will ask you to sign a <code>freeze()</code> transaction for guard{" "}
-              <span className="mono">{guard}</span>. Signing alone does not freeze the account:
-              the transaction must be included on chain, then this console re-reads its status
-              to confirm the effect. Once confirmed, calls through this guard that require the
+              <span className="mono">{guard}</span>. Signing alone does not freeze the account: the
+              transaction must be included on chain, then this console re-reads its status to
+              confirm the effect. Once confirmed, calls through this guard that require the
               agent&apos;s authorization stop until an administrator signs a separate{" "}
               <code>unfreeze()</code> transaction. Cancel returns to the dashboard without signing.
             </p>
