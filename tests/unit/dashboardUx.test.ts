@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, before, test } from "node:test";
 import type { ReactElement } from "react";
 import { installDom, loadReact, type Act } from "./domHarness.ts";
@@ -109,8 +110,15 @@ test("refresh placeholder yields to a real panel in the same reserved slot witho
   const view = await mount(react.createElement(HeaderRefreshStatus));
   try {
     const slot = view.container.querySelector(".refresh-strip")!;
-    assert.match(slot.textContent ?? "", /Waiting for panel status/);
-    assert.equal(slot.querySelector(".skeleton")?.getAttribute("aria-hidden"), "true");
+    const initial = renderToStaticMarkup(react.createElement(HeaderRefreshStatus));
+    assert.match(initial, /Loading panel status/);
+    assert.match(initial, /aria-hidden="true"/);
+    assert.match(slot.textContent ?? "", /No active panel polling/);
+    assert.equal(
+      slot.querySelector(".skeleton"),
+      null,
+      "a settled empty source list must not look busy",
+    );
     assert.equal(slot.querySelector('[aria-live], [role="status"]'), null);
     await act(async () =>
       refreshSources.publish({
