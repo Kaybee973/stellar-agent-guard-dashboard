@@ -61,6 +61,12 @@ export function HeaderRefreshStatus() {
 
   return (
     <div className="refresh-strip">
+      {readings.length === 0 && (
+        <span className="refresh-placeholder">
+          <span className="skeleton slim" aria-hidden="true" style={{ width: "7ch" }} />
+          <span className="tiny muted">Waiting for panel status…</span>
+        </span>
+      )}
       {readings.length > 0 && (
         <ul className="refresh-status" aria-label="Panel refresh status">
           {readings.map((reading) => (
